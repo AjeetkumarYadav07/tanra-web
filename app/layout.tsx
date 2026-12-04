@@ -5,6 +5,8 @@ import './globals.css'
 export const metadata: Metadata = { title: 'Priyanka Bhatnagar | A practice of coming home to yourself', description: 'Astrology, tarot, and thoughtful spiritual guidance for a more intentional life.' }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const enableFigmaCapture = process.env.NEXT_PUBLIC_FIGMA_CAPTURE === '1'
+
   return (
     <html lang="en">
       <head>
@@ -17,7 +19,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body>
         {children}
-        <Script src="https://mcp.figma.com/mcp/html-to-design/capture.js" strategy="afterInteractive" />
+        {enableFigmaCapture && (
+          <Script src="https://mcp.figma.com/mcp/html-to-design/capture.js" strategy="afterInteractive" />
+        )}
       </body>
     </html>
   )
